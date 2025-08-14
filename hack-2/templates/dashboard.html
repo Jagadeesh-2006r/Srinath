@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fix Now | Premium Professional Services</title>
+ <!-- If your CSS file is in a folder called 'static/css' -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container header-container">
+      <div class="logo-container" id="logoContainer">
+        <div class="logo-icon"></div>
+        <div class="logo-text">Fix Now</div>
+      </div>
+      
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+      
+      <div class="auth-buttons">
+    <a href="{{ url_for('login') }}" class="btn btn-outline">Login</a>
+    <a href="{{ url_for('register') }}" class="btn btn-primary">Register</a>
+</div>
+
+      
+      <!-- Logo Navigation -->
+      <div class="logo-nav" id="logoNav">
+        <div class="logo-nav-items">
+          <div class="logo-nav-item">
+            <div class="logo-nav-icon">
+              <i class="fas fa-faucet"></i>
+            </div>
+            <h3 class="logo-nav-title">Plumbing</h3>
+            <p class="logo-nav-description">Leaks, installations, emergencies</p>
+          </div>
+          
+          <div class="logo-nav-item">
+            <div class="logo-nav-icon">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <h3 class="logo-nav-title">Electrical</h3>
+            <p class="logo-nav-description">Wiring, lighting, repairs</p>
+          </div>
+          
+          <div class="logo-nav-item">
+            <div class="logo-nav-icon">
+              <i class="fas fa-laptop"></i>
+            </div>
+            <h3 class="logo-nav-title">Tech Support</h3>
+            <p class="logo-nav-description">Computer repairs & setup</p>
+          </div>
+          
+          <div class="logo-nav-item">
+            <div class="logo-nav-icon">
+              <i class="fas fa-paint-roller"></i>
+            </div>
+            <h3 class="logo-nav-title">Painting</h3>
+            <p class="logo-nav-description">Interior & exterior work</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Help and Report Icons -->
+  <div class="help-icon" onclick="showHelpModal()">
+    <i class="fas fa-question"></i>
+  </div>
+  
+  <div class="report-icon" onclick="showReportModal()">
+    <i class="fas fa-flag"></i>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <h1 class="hero-title fade-in">Premium <span>Professional Services</span> at Your Doorstep</h1>
+      <p class="hero-subtitle fade-in delay-1">Experience the future of home services with our premium platform. Connect with top-rated professionals instantly.</p>
+      
+      <div class="search-container fade-in delay-2">
+        <i class="fas fa-search search-icon"></i>
+        <input type="text" class="search-input" placeholder="What service do you need today? (e.g., plumbing, electrical)">
+      </div>
+      
+      <div class="hero-stats">
+        <div class="stat-item fade-in delay-1">
+          <div class="stat-icon">
+            <i class="fas fa-users"></i>
+          </div>
+          <div class="stat-text">
+            <div class="stat-number">25,000+</div>
+            <div class="stat-label">Happy Customers</div>
+          </div>
+        </div>
+        
+        <div class="stat-item fade-in delay-2">
+          <div class="stat-icon">
+            <i class="fas fa-user-tie"></i>
+          </div>
+          <div class="stat-text">
+            <div class="stat-number">5,200+</div>
+            <div class="stat-label">Verified Professionals</div>
+          </div>
+        </div>
+        
+        <div class="stat-item fade-in delay-3">
+          <div class="stat-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <div class="stat-text">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Service Availability</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services" id="services">
+    <div class="container">
+      <h2 class="section-title">Premium Services</h2>
+      <p class="section-subtitle">Experience excellence with our curated selection of premium home services</p>
+      
+      <div class="services-grid">
+        <!-- Plumbing -->
+        <div class="service-card fade-in popular" onclick="showServiceModal('Plumbing')">
+          <div class="service-icon service-plumbing">
+            <i class="fas fa-faucet"></i>
+          </div>
+         
+          <div class="service-content">
+            <h3 class="service-title"><a href="{{ url_for('plumbing') }}" class="service-link">Platinum Plumbing</a></h3>
+            <p class="service-description">24/7 emergency services with premium fixtures and guaranteed satisfaction.</p>
+            <div class="service-meta">
+              <div class="service-rating">
+                <i class="fas fa-star"></i> 4.9
+              </div>
+              <div class="service-price">From ₹1,499</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Electrical -->
+        <div class="service-card fade-in delay-1" onclick="showServiceModal('Electrical')">
+          <div class="service-icon service-electrical">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <div class="service-content">
+            <h3 class="service-title"><a href="{{ url_for('book_electrician') }}" class="service-link">Premium Electrical</a></h3>
+            <p class="service-description">Smart home installations and premium electrical solutions for modern homes.</p>
+            <div class="service-meta">
+              <div class="service-rating">
+                <i class="fas fa-star"></i> 4.8
+              </div>
+              <div class="service-price">From ₹1,899</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Tech Support -->
+        <div class="service-card fade-in delay-2 popular" onclick="showServiceModal('Tech Support')">
+          <div class="service-icon service-tech">
+            <i class="fas fa-laptop"></i>
+          </div>
+          <div class="service-content">
+            <h3 class="service-title">Elite Tech Support</h3>
+            <p class="service-description">Premium tech solutions including smart home setup and network optimization.</p>
+            <div class="service-meta">
+              <div class="service-rating">
+                <i class="fas fa-star"></i> 4.9
+              </div>
+              <div class="service-price">From ₹1,299</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Beauty -->
+        <div class="service-card fade-in delay-1" onclick="showServiceModal('Beauty Services')">
+          <div class="service-icon service-beauty">
+            <i class="fas fa-spa"></i>
+          </div>
+          <div class="service-content">
+            <h3 class="service-title">Luxury Beauty</h3>
+            <p class="service-description">Premium at-home beauty experiences with top aestheticians and products.</p>
+            <div class="service-meta">
+              <div class="service-rating">
+                <i class="fas fa-star"></i> 4.9
+              </div>
+              <div class="service-price">From ₹1,999</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Cleaning -->
+        <div class="service-card fade-in delay-2" onclick="showServiceModal('Cleaning')">
+          <div class="service-icon service-cleaning">
+            <i class="fas fa-broom"></i>
+          </div>
+          <div class="service-content">
+            <h3 class="service-title">Premium Cleaning</h3>
+            <p class="service-description">Eco-friendly premium cleaning with advanced equipment and attention to detail.</p>
+            <div class="service-meta">
+              <div class="service-rating">
+                <i class="fas fa-star"></i> 4.8
+              </div>
+              <div class="service-price">From ₹2,499</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Painting -->
+        <div class="service-card fade-in delay-3" onclick="showServiceModal('Painting')">
+          <div class="service-icon service-painting">
+            <i class="fas fa-paint-roller"></i>
+          </div>
+          <div class="service-content">
+            <h3 class="service-title">Premium Painting</h3>
+            <p class="service-description">Premium paints and expert application for flawless, long-lasting results.</p>
+            <div class="service-meta">
+              <div class="service-rating">
+                <i class="fas fa-star"></i> 4.9
+              </div>
+              <div class="service-price">From ₹3,999</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Appliance Repair -->
+        <div class="service-card fade-in delay-2" onclick="showServiceModal('Appliance Repair')">
+          <div class="service-icon service-appliance">
+            <i class="fas fa-blender"></i>
+          </div>
+          <div class="service-content">
+            <h3 class="service-title">Premium Appliance</h3>
+            <p class="service-description">Expert repair of premium appliances with genuine parts and warranty.</p>
+            <div class="service-meta">
+              <div class="service-rating">
+                <i class="fas fa-star"></i> 4.7
+              </div>
+              <div class="service-price">From ₹1,599</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Moving -->
+        <div class="service-card fade-in delay-3 popular" onclick="showServiceModal('Moving Services')">
+          <div class="service-icon service-moving">
+            <i class="fas fa-truck-moving"></i>
+          </div>
+          <div class="service-content">
+            <h3 class="service-title">Premium Moving</h3>
+            <p class="service-description">White-glove moving service with premium packing and careful handling.</p>
+            <div class="service-meta">
+              <div class="service-rating">
+                <i class="fas fa-star"></i> 4.9
+              </div>
+              <div class="service-price">From ₹5,999</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <h2 class="section-title">Premium Experience</h2>
+      <p class="section-subtitle">Our premium service process ensures excellence at every step</p>
+      
+      <div class="steps-container">
+        <!-- Step 1 -->
+        <div class="step fade-in">
+          <div class="step-number">1</div>
+          <h3 class="step-title">Premium Consultation</h3>
+          <p class="step-description">Personalized assessment with our premium service advisors to understand your exact needs.</p>
+        </div>
+        
+        <!-- Step 2 -->
+        <div class="step fade-in delay-1">
+          <div class="step-number">2</div>
+          <h3 class="step-title">Elite Professional Matching</h3>
+          <p class="step-description">We connect you with our top-rated professionals who specialize in premium services.</p>
+        </div>
+        
+        <!-- Step 3 -->
+        <div class="step fade-in delay-2">
+          <div class="step-number">3</div>
+          <h3 class="step-title">Premium Service Delivery</h3>
+          <p class="step-description">Experience excellence with premium materials, tools, and meticulous attention to detail.</p>
+        </div>
+        
+        <!-- Step 4 -->
+        <div class="step fade-in delay-3">
+          <div class="step-number">4</div>
+          <h3 class="step-title">Satisfaction Guarantee</h3>
+          <p class="step-description">Our premium services come with extended warranties and satisfaction guarantees.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <h2 class="section-title">Premium Testimonials</h2>
+      <p class="section-subtitle">What our premium clients say about our services</p>
+      
+      <div class="testimonials-container">
+        <!-- Testimonial 1 -->
+        <div class="testimonial fade-in">
+          <p class="testimonial-content">"The premium plumbing service was worth every rupee. The technician arrived promptly in a branded vehicle, used only premium materials, and left the workspace cleaner than he found it. True professionalism!"</p>
+          <div class="testimonial-author">
+            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Priya S." class="author-avatar">
+            <div class="author-info">
+              <h4>Priya S.</h4>
+              <p>Premium Member, Mumbai</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Testimonial 2 -->
+        <div class="testimonial fade-in delay-1">
+          <p class="testimonial-content">"As a luxury apartment owner, I only trust Fix Now's premium services. Their elite electricians understood my smart home needs perfectly and installed everything flawlessly. The attention to detail was exceptional."</p>
+          <div class="testimonial-author">
+            <img src="https://randomuser.me/api/portraits/men/72.jpg" alt="Rajesh M." class="author-avatar">
+            <div class="author-info">
+              <h4>Rajesh M.</h4>
+              <p>Premium Member, Delhi</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Testimonial 3 -->
+        <div class="testimonial fade-in delay-2">
+          <p class="testimonial-content">"The premium painting service transformed our home. They used eco-friendly premium paints, protected all our furniture meticulously, and the finish is simply flawless. Worth the investment for the quality!"</p>
+          <div class="testimonial-author">
+            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Ananya P." class="author-avatar">
+            <div class="author-info">
+              <h4>Ananya P.</h4>
+              <p>Premium Member, Bangalore</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta" id="about">
+    <div class="container">
+      <h2 class="cta-title">Experience Premium Service</h2>
+      <p class="cta-subtitle">Upgrade to our premium service tier for an unparalleled experience</p>
+      <a href="#" class="btn btn-outline" onclick="showRegisterModal()" style="background: white; color: var(--primary);">Join Premium</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-container">
+        <!-- About Column -->
+        <div class="footer-about">
+          <div class="footer-logo">
+            <div class="footer-logo-icon"></div>
+            <div class="footer-logo-text">Fix Now</div>
+          </div>
+          <p>Fix Now Premium connects you with elite professionals for all your home service needs. Experience excellence with our premium service tier.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        
+        <!-- Quick Links Column -->
+        <div class="footer-links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Premium Services</a></li>
+            <li><a href="#how-it-works">Premium Experience</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </div>
+        
+        <!-- Services Column -->
+        <div class="footer-links">
+          <h3>Premium Services</h3>
+          <ul>
+            <li><a href="#" onclick="showServiceModal('Plumbing')">Platinum Plumbing</a></li>
+            <li><a href="#" onclick="showServiceModal('Electrical')">Premium Electrical</a></li>
+            <li><a href="#" onclick="showServiceModal('Tech Support')">Elite Tech Support</a></li>
+            <li><a href="#" onclick="showServiceModal('Cleaning')">Premium Cleaning</a></li>
+            <li><a href="#" onclick="showServiceModal('Moving Services')">Premium Moving</a></li>
+          </ul>
+        </div>
+        
+        <!-- Contact Column -->
+        <div class="footer-contact">
+          <h3>Premium Support</h3>
+          <p><i class="fas fa-map-marker-alt"></i> 123 Premium Tower, Bandra West, Mumbai 400050</p>
+          <p><i class="fas fa-phone-alt"></i> +91 22 6123 4567</p>
+          <p><i class="fas fa-envelope"></i> premium@fixnow.in</p>
+          <p><i class="fas fa-clock"></i> 24/7 Priority Support</p>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; {{ current_year }} Fix Now Premium. All rights reserved. | <a href="#" style="color: white;">Privacy Policy</a> | <a href="#" style="color: white;">Terms of Service</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</body>
+</html>

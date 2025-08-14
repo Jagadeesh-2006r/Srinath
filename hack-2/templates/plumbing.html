@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Plumbing Services | QuickFix Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/plumbing.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-tools"></i>
+                <span>QuickFix</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Professional Plumbing Services</h1>
+            <p>Fast, reliable, and affordable plumbing solutions for your home or business. Our certified plumbers are available 24/7 for all your emergency needs.</p>
+            <a href="#booking" class="btn">Book Now</a>
+            <a href="#nearby" class="btn btn-outline">Find Nearby Plumbers</a>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Plumbing Services</h2>
+                <p>We handle all types of plumbing issues with professional equipment and years of experience.</p>
+            </div>
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Pipe Repair">
+                    </div>
+                    <div class="service-content">
+                        <h3>Pipe Repair & Replacement</h3>
+                        <p>Expert diagnosis and repair of leaking, burst, or damaged pipes with minimal disruption to your property.</p>
+                        <a href="#booking" class="btn">Book Service</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Drain Cleaning">
+                    </div>
+                    <div class="service-content">
+                        <h3>Drain Cleaning</h3>
+                        <p>Advanced hydro-jetting technology to clear stubborn clogs and prevent future blockages in your drains.</p>
+                        <a href="#booking" class="btn">Book Service</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1600566752227-8681ee0b7b32?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Water Heater">
+                    </div>
+                    <div class="service-content">
+                        <h3>Water Heater Services</h3>
+                        <p>Installation, repair, and maintenance of all types of water heaters to ensure you never run out of hot water.</p>
+                        <a href="#booking" class="btn">Book Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="booking-section" id="booking">
+        <div class="container">
+            <div class="booking-container">
+                <div class="booking-form">
+                    <h3>Book a Plumber Now</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="service-type">Service Type</label>
+                            <select id="service-type">
+                                <option value="">Select a service</option>
+                                <option value="pipe-repair">Pipe Repair/Replacement</option>
+                                <option value="drain-cleaning">Drain Cleaning</option>
+                                <option value="water-heater">Water Heater Service</option>
+                                <option value="toilet-repair">Toilet Repair</option>
+                                <option value="faucet-repair">Faucet Repair</option>
+                                <option value="other">Other Plumbing Issue</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="problem-description">Problem Description</label>
+                            <textarea id="problem-description" placeholder="Describe your plumbing issue in detail"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Service Address</label>
+                            <input type="text" id="address" placeholder="Enter your address">
+                        </div>
+                        <div class="form-group">
+                            <label for="date-time">Preferred Date & Time</label>
+                            <input type="datetime-local" id="date-time">
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn" id="find-plumbers">
+                                <i class="fas fa-search-location"></i> Find Nearby Plumbers
+                            </button>
+                            <button type="submit" class="btn">Continue to Payment</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="map-container" id="nearby">
+                    <div class="map">
+                        <!-- Mock Google Map -->
+                        <div class="map-overlay" id="map-overlay">
+                            <h3>Find Plumbers Near You</h3>
+                            <p>Click "Find Nearby Plumbers" to locate available professionals in your area</p>
+                            <button class="btn" id="use-current-location">
+                                <i class="fas fa-location-arrow"></i> Use Current Location
+                            </button>
+                        </div>
+                        <!-- Map markers will be added here dynamically -->
+                        <div class="map-marker" style="top: 30%; left: 40%;"></div>
+                        <div class="map-marker" style="top: 50%; left: 60%;"></div>
+                        <div class="map-marker" style="top: 70%; left: 30%;"></div>
+                        <div class="map-marker" style="top: 45%; left: 20%;"></div>
+                        
+                        <!-- Nearby plumbers list (hidden by default) -->
+                        <div class="nearby-plumbers" id="nearby-plumbers" style="display: none;">
+                            <h4>Available Plumbers Nearby</h4>
+                            <div class="plumber-item">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Plumber">
+                                <div class="plumber-info">
+                                    <h5>John Smith</h5>
+                                    <p>5 miles away</p>
+                                    <div class="plumber-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star-half-alt"></i>
+                                        <span>4.7 (128)</span>
+                                    </div>
+                                </div>
+                                <div class="plumber-action">
+                                    <button class="btn">Book</button>
+                                </div>
+                            </div>
+                            <div class="plumber-item">
+                                <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Plumber">
+                                <div class="plumber-info">
+                                    <h5>Michael Johnson</h5>
+                                    <p>3 miles away</p>
+                                    <div class="plumber-rating">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <span>5.0 (87)</span>
+                                    </div>
+                                </div>
+                                <div class="plumber-action">
+                                    <button class="btn">Book</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="payment-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Secure Payment Options</h2>
+                <p>Choose your preferred payment method for a hassle-free transaction</p>
+            </div>
+            <div class="payment-options">
+                <div class="payment-card">
+                    <i class="fab fa-cc-visa"></i>
+                    <h4>Credit/Debit Card</h4>
+                    <p>Pay securely with your Visa, Mastercard, or other major credit cards</p>
+                    <a href="payment.html?method=card" class="btn">Pay with Card</a>
+                </div>
+                <div class="payment-card">
+                    <i class="fab fa-paypal"></i>
+                    <h4>PayPal</h4>
+                    <p>Check out quickly with your PayPal account</p>
+                    <a href="payment.html?method=paypal" class="btn">Pay with PayPal</a>
+                </div>
+                <div class="payment-card">
+                    <i class="fas fa-wallet"></i>
+                    <h4>Cash on Service</h4>
+                    <p>Pay in cash when the plumber arrives at your location</p>
+                    <a href="payment.html?method=cash" class="btn">Pay with Cash</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>QuickFix</h3>
+                    <p>Providing top-notch plumbing services with certified professionals and guaranteed satisfaction.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Emergency Plumbing</a></li>
+                        <li><a href="#">Drain Cleaning</a></li>
+                        <li><a href="#">Pipe Repair</a></li>
+                        <li><a href="#">Water Heater Services</a></li>
+                        <li><a href="#">Bathroom Plumbing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Team</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Testimonials</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> support@quickfix.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Service St, Plumberville</li>
+                        <li><i class="fas fa-clock"></i> 24/7 Emergency Service</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; {{ current_year }} QuickFix Plumbing Services. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+        <!-- In the nearby-plumbers section -->
+<div class="nearby-plumbers" id="nearby-plumbers" style="display: none;">
+    <h4>Available Plumbers Nearby</h4>
+    {% for plumber in plumbers %}
+    <div class="plumber-item">
+        <img src="{{ plumber.photo or 'https://randomuser.me/api/portraits/men/32.jpg' }}" alt="Plumber">
+        <div class="plumber-info">
+            <h5>{{ plumber.full_name }}</h5>
+            <p>{{ plumber.distance }} miles away</p>
+            <div class="plumber-rating">
+                {% for i in range(5) %}
+                    {% if i < plumber.rating|int %}
+                        <i class="fas fa-star"></i>
+                    {% else %}
+                        <i class="far fa-star"></i>
+                    {% endif %}
+                {% endfor %}
+                <span>{{ plumber.rating }} ({{ plumber.reviews }})</span>
+            </div>
+        </div>
+        <div class="plumber-action">
+            <button class="btn book-plumber" data-plumber-id="{{ plumber._id }}">Book</button>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/plumbing.js') }}"></script>
+</body>
+</html>

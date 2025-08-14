@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Electrical Services | QuickFix Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/electric.css') }}">
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-bolt"></i>
+                <span>QuickFix</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Professional Electrical Services</h1>
+            <p>Fast, reliable, and affordable electrical solutions for your home or business. Our certified electricians are available 24/7 for all your emergency needs.</p>
+            <a href="#booking" class="btn">Book Now</a>
+            <a href="#nearby" class="btn btn-outline">Find Nearby Electricians</a>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Electrical Services</h2>
+                <p>We handle all types of electrical issues with professional equipment and years of experience.</p>
+            </div>
+            <div class="service-grid">
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1468&q=80" alt="Electrical Wiring">
+                    </div>
+                    <div class="service-content">
+                        <h3>Electrical Wiring</h3>
+                        <p>Expert installation and repair of electrical wiring for homes, offices, and commercial spaces.</p>
+                        <a href="#booking" class="btn">Book Service</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1605152276897-4f618f831968?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Circuit Breaker">
+                    </div>
+                    <div class="service-content">
+                        <h3>Circuit Breaker Repair</h3>
+                        <p>Diagnosis and repair of faulty circuit breakers to ensure your electrical system runs safely.</p>
+                        <a href="#booking" class="btn">Book Service</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Lighting Installation">
+                    </div>
+                    <div class="service-content">
+                        <h3>Lighting Installation</h3>
+                        <p>Professional installation of indoor and outdoor lighting fixtures for optimal illumination.</p>
+                        <a href="#booking" class="btn">Book Service</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="booking-section" id="booking">
+        <div class="container">
+            <div class="booking-container">
+                <div class="booking-form">
+                    <h3>Book an Electrician Now</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="service-type">Service Type</label>
+                            <select id="service-type">
+                                <option value="">Select a service</option>
+                                <option value="wiring">Electrical Wiring</option>
+                                <option value="breaker">Circuit Breaker Repair</option>
+                                <option value="lighting">Lighting Installation</option>
+                                <option value="outlet">Outlet Repair</option>
+                                <option value="panel">Electrical Panel Upgrade</option>
+                                <option value="other">Other Electrical Issue</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="problem-description">Problem Description</label>
+                            <textarea id="problem-description" placeholder="Describe your electrical issue in detail"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Service Address</label>
+                            <input type="text" id="address" placeholder="Enter your address">
+                        </div>
+                        <div class="form-group">
+                            <label for="date-time">Preferred Date & Time</label>
+                            <input type="datetime-local" id="date-time">
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn" id="find-electricians">
+                                <i class="fas fa-search-location"></i> Find Nearby Electricians
+                            </button>
+                            <button type="submit" class="btn">Continue to Payment</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="map-container" id="nearby">
+                    <div class="map">
+                        <!-- Mock Google Map -->
+                        <div class="map-overlay" id="map-overlay">
+                            <h3>Find Electricians Near You</h3>
+                            <p>Click "Find Nearby Electricians" to locate available professionals in your area</p>
+                            <button class="btn" id="use-current-location">
+                                <i class="fas fa-location-arrow"></i> Use Current Location
+                            </button>
+                        </div>
+                        <!-- Map markers will be added here dynamically -->
+                        <div class="map-marker" style="top: 30%; left: 40%;"></div>
+                        <div class="map-marker" style="top: 50%; left: 60%;"></div>
+                        <div class="map-marker" style="top: 70%; left: 30%;"></div>
+                        <div class="map-marker" style="top: 45%; left: 20%;"></div>
+                        
+                        <!-- Nearby electricians list (hidden by default) -->
+                        <div class="nearby-electricians" id="nearby-electricians" style="display: none;">
+                            <h4>Available Electricians Nearby</h4>
+                            {% for electrician in electricians %}
+                            <div class="electrician-item">
+                                <img src="{{ electrician.photo or 'https://randomuser.me/api/portraits/men/32.jpg' }}" alt="Electrician">
+                                <div class="electrician-info">
+                                    <h5>{{ electrician.name }}</h5>
+                                    <p>{{ electrician.distance }} miles away</p>
+                                    <div class="electrician-rating">
+                                        {% for i in range(5) %}
+                                            {% if i < electrician.rating %}
+                                                <i class="fas fa-star"></i>
+                                            {% else %}
+                                                <i class="far fa-star"></i>
+                                            {% endif %}
+                                        {% endfor %}
+                                        <span>{{ electrician.rating }} ({{ electrician.reviews }})</span>
+                                    </div>
+                                </div>
+                                <div class="electrician-action">
+                                    <button class="btn" data-electrician-id="{{ electrician.id }}">Book</button>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="payment-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Secure Payment Options</h2>
+                <p>Choose your preferred payment method for a hassle-free transaction</p>
+            </div>
+            <div class="payment-options">
+                <div class="payment-card">
+                    <i class="fab fa-cc-visa"></i>
+                    <h4>Credit/Debit Card</h4>
+                    <p>Pay securely with your Visa, Mastercard, or other major credit cards</p>
+                    <a href="payment.html?method=card" class="btn">Pay with Card</a>
+                </div>
+                <div class="payment-card">
+                    <i class="fab fa-paypal"></i>
+                    <h4>PayPal</h4>
+                    <p>Check out quickly with your PayPal account</p>
+                    <a href="payment.html?method=paypal" class="btn">Pay with PayPal</a>
+                </div>
+                <div class="payment-card">
+                    <i class="fas fa-wallet"></i>
+                    <h4>Cash on Service</h4>
+                    <p>Pay in cash when the electrician arrives at your location</p>
+                    <a href="payment.html?method=cash" class="btn">Pay with Cash</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>QuickFix</h3>
+                    <p>Providing top-notch electrical services with certified professionals and guaranteed satisfaction.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Emergency Electrical</a></li>
+                        <li><a href="#">Wiring Installation</a></li>
+                        <li><a href="#">Circuit Breaker Repair</a></li>
+                        <li><a href="#">Lighting Installation</a></li>
+                        <li><a href="#">Electrical Inspections</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Team</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Testimonials</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> support@quickfix.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Service St, Electricville</li>
+                        <li><i class="fas fa-clock"></i> 24/7 Emergency Service</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; {{ current_year }} QuickFix Electrical Services. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/electric.js') }}"></script>
+</body>
+</html>

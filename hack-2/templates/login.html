@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fix Now | Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <section class="illustration-section">
+      <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+      </div>
+      <div class="illustration-container">
+        <img src="https://cdn-icons-png.flaticon.com/512/5087/5087579.png" alt="Login illustration" class="illustration-img">
+        <div class="illustration-text">
+          <h1>Welcome Back to Fix Now</h1>
+          <p>Access your account to manage services, connect with professionals, and grow your business.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="login-section">
+      <div class="logo">
+        <div class="logo-icon">F</div>
+        <div class="logo-text">Fix Now</div>
+      </div>
+
+      <div class="form-header">
+        <h2>Login to Your Account</h2>
+        <p>Enter your credentials to access your dashboard</p>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)" method="POST" action="{{ url_for('login') }}">
+        <div class="form-group">
+          <label for="loginEmail" class="form-label">Email Address</label>
+          <div style="position: relative;">
+            <i class="fas fa-envelope input-icon"></i>
+            <input type="email" id="loginEmail" name="email" class="form-control" placeholder="your@email.com" required>
+          </div>
+          <div id="emailError" class="error-message">Please enter a valid email address.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword" class="form-label">Password</label>
+          <div class="password-container">
+            <div style="position: relative;">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" id="loginPassword" name="password" class="form-control" placeholder="Enter your password" required>
+              <span class="toggle-password" onclick="togglePassword('loginPassword', this)"><i class="far fa-eye"></i></span>
+            </div>
+          </div>
+          <div id="passwordError" class="error-message">Incorrect password. Please try again.</div>
+        </div>
+
+        <div class="options">
+          <div class="remember-me">
+            <input type="checkbox" id="remember" name="remember">
+            <label for="remember">Remember me</label>
+          </div>
+          <a href="#" class="forgot-password">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn">Sign In</button>
+
+        <div class="divider">or continue with</div>
+
+        <div class="social-login">
+          <button type="button" class="social-btn google-btn">
+            <i class="fab fa-google"></i> Google
+          </button>
+          <button type="button" class="social-btn microsoft-btn">
+            <i class="fab fa-microsoft"></i> Microsoft
+          </button>
+        </div>
+
+        <div class="signup-link">
+          Don't have an account? <a href="{{ url_for('register') }}">Sign up</a>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

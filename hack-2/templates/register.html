@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fix Now | Enterprise Registration</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+</head>
+<body>
+  <div class="container">
+    <!-- Illustration Section -->
+    <section class="illustration-section">
+      <div class="bg-shape shape-1"></div>
+      <div class="bg-shape shape-2"></div>
+      <div class="bg-shape shape-3"></div>
+      <div class="illustration-container">
+        <img src="https://cdn-icons-png.flaticon.com/512/4259/4259896.png" alt="Registration illustration" class="illustration-img">
+        <div class="illustration-text">
+          <h1>Join Fix Now</h1>
+          <p>Connect with top service professionals or grow your business with our enterprise platform. Quality service, simplified.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section class="registration-section">
+      <div class="logo">
+        <div class="logo-icon">F</div>
+        <div class="logo-text">Fix Now</div>
+      </div>
+
+      <div class="form-header">
+        <h2>Create Your Account</h2>
+        <p>Create your account to get started.</p>
+      </div>
+
+      <form id="registrationForm" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="fullName" class="form-label">Full Name</label>
+          <div style="position: relative;">
+            <i class="fas fa-user input-icon"></i>
+            <input type="text" id="fullName" name="fullName" class="form-control" placeholder="John Doe" required>
+          </div>
+          <div id="fullNameError" class="error-message">Please enter a valid name (at least 2 characters).</div>
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">Email</label>
+          <div style="position: relative;">
+            <i class="fas fa-envelope input-icon"></i>
+            <input type="email" id="email" name="email" class="form-control" placeholder="your@email.com" required>
+          </div>
+          <div id="emailError" class="error-message">Please enter a valid email address.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="phone" class="form-label">Phone Number</label>
+          <div style="position: relative;">
+            <i class="fas fa-phone input-icon"></i>
+            <input type="tel" id="phone" name="phone" class="form-control" placeholder="(123) 456-7890" required>
+          </div>
+          <div id="phoneError" class="error-message">Please enter a valid phone number.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <div class="password-container">
+            <div style="position: relative;">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" id="password" name="password" class="form-control" placeholder="At least 8 characters" required>
+              <span class="toggle-password" onclick="togglePassword('password', this)"><i class="far fa-eye"></i></span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress" id="passwordStrength"></div>
+            </div>
+            <div class="password-strength">
+              <div class="strength-item" id="strength1"></div>
+              <div class="strength-item" id="strength2"></div>
+              <div class="strength-item" id="strength3"></div>
+              <div class="strength-item" id="strength4"></div>
+            </div>
+          </div>
+          <div id="passwordError" class="error-message">Password must be at least 8 characters long and include uppercase, lowercase, number, and special character.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword" class="form-label">Confirm Password</label>
+          <div class="password-container">
+            <div style="position: relative;">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" placeholder="Confirm your password" required>
+              <span class="toggle-password" onclick="togglePassword('confirmPassword', this)"><i class="far fa-eye"></i></span>
+            </div>
+          </div>
+          <div id="confirmPasswordError" class="error-message">Passwords do not match.</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Account Type</label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="role" value="customer" checked> 
+              <span>Customer</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="role" value="serviceProvider"> 
+              <span>Service Provider</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="role" value="enterprise"> 
+              <span>Enterprise</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group" id="businessInfoGroup" style="display: none;">
+          <label for="businessName" class="form-label">Business Name</label>
+          <input type="text" id="businessName" name="businessName" class="form-control" placeholder="Your business name">
+        </div>
+
+        <div class="form-group" id="idProofGroup" style="display: none;">
+          <label class="form-label">Business Verification</label>
+          <div class="file-upload" onclick="document.getElementById('idProof').click()">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p>Upload business license or certification</p>
+            <small>PDF, JPG, or PNG (Max 5MB)</small>
+            <div class="file-name" id="fileName"></div>
+            <input type="file" id="idProof" name="idProof" accept=".pdf,.jpg,.png" style="display: none;" onchange="showFileName(this)">
+          </div>
+          <div id="idProofError" class="error-message">Please upload a valid file (PDF, JPG, or PNG).</div>
+        </div>
+
+        <div class="terms-checkbox">
+          <input type="checkbox" id="terms" name="terms" required>
+          <label for="terms" class="terms-text">
+            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>. I consent to receiving emails and promotional communications from Fix Now.
+          </label>
+        </div>
+        <div id="termsError" class="error-message">You must agree to the terms and conditions.</div>
+
+        <button type="submit" class="btn">Create Account</button>
+
+        <div class="divider">or continue with</div>
+
+        <div class="social-login">
+          <button type="button" class="social-btn google-btn">
+            <i class="fab fa-google"></i> Google
+          </button>
+          <button type="button" class="social-btn microsoft-btn">
+            <i class="fab fa-microsoft"></i> Microsoft
+          </button>
+        </div>
+
+        <div class="login-link">
+          Already have an account? <a href="/login">Sign in</a>
+        </div>
+      </form>
+    </section>
+  </div>
+
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
